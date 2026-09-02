@@ -1,11 +1,11 @@
 {
-  "name": "Mafia Kouloch",
-  "short_name": "Mafia",
-  "description": "لعبة المافيا المغربية في حي كولوش",
+  "name": "المغامرة - Al-Mughamara",
+  "short_name": "المغامرة",
+  "description": "مكتبة ألعاب جماعية: مافيا، شرلوك، الجاسوس والمزيد",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#dc2626",
+  "background_color": "#12032E",
+  "theme_color": "#12032E",
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/1041/1041916.png",
@@ -19,5 +19,7 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "dir": "rtl",
+  "lang": "ar"
 }
