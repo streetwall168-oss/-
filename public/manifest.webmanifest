@@ -2,7 +2,7 @@
   "name": "المغامرة - Al-Mughamara",
   "short_name": "المغامرة",
   "description": "مكتبة ألعاب جماعية: مافيا، شرلوك، الجاسوس والمزيد",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#12032E",
   "theme_color": "#12032E",
