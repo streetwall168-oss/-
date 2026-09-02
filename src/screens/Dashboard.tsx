@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { Bell, Search, Star, Sparkles, Home, Heart, Trophy, Settings, Clock, Users, Dice5 } from 'lucide-react';
+import { Bell, Search, Star, Sparkles, Home, Heart, Trophy, Settings, Clock, Users, Dice5, Volume2, Vibrate, Globe, Moon, Info, Lock } from 'lucide-react';
 import { CATEGORIES, GAMES, RESUME, getGame, type CategoryId } from '../data/games';
 import { GameArt } from '../components/GameArt';
 
@@ -11,6 +11,96 @@ interface Props {
 }
 
 type Tab = 'home' | 'fav' | 'ach' | 'settings';
+
+const ACHIEVEMENTS = [
+  { id: 'first', title: 'أول مغامرة', desc: 'العب أول لعبة', emoji: '🎲', done: true },
+  { id: 'mafia5', title: 'زعيم العصابة', desc: 'افز 5 مرات بدور المافيا', emoji: '🕶️', done: true },
+  { id: 'detective', title: 'المحقق الذكي', desc: 'اكشف الجاسوس 3 مرات', emoji: '🔍', done: false, progress: 1, total: 3 },
+  { id: 'night', title: 'ساهر الليل', desc: 'العب بعد منتصف الليل', emoji: '🌙', done: false, progress: 0, total: 1 },
+  { id: 'social', title: 'اجتماعي', desc: 'العب مع 10 لاعبين مختلفين', emoji: '👥', done: false, progress: 6, total: 10 },
+  { id: 'streak', title: 'سلسلة انتصارات', desc: 'افز 3 مرات متتالية', emoji: '🔥', done: false, progress: 2, total: 3 },
+];
+
+function Achievements() {
+  const done = ACHIEVEMENTS.filter(a => a.done).length;
+  return (
+    <div className="mb-8">
+      <div className="bg-white text-black border-[3px] border-black shadow-brutal rounded-2xl p-5 mb-4 flex items-center gap-4">
+        <div className="w-16 h-16 rounded-2xl bg-volt border-[3px] border-black flex items-center justify-center text-3xl">🏆</div>
+        <div className="flex-1">
+          <div className="font-extrabold text-lg">إنجازاتي</div>
+          <div className="text-sm text-black/60 font-semibold">{done} من {ACHIEVEMENTS.length} مكتملة</div>
+          <div className="mt-2 h-3 rounded-full bg-black/10 border-2 border-black overflow-hidden">
+            <div className="h-full bg-gradient-to-l from-teal to-volt" style={{ width: `${(done / ACHIEVEMENTS.length) * 100}%` }} />
+          </div>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        {ACHIEVEMENTS.map(a => (
+          <div key={a.id} className={`rounded-2xl border-[3px] border-black p-4 ${a.done ? 'bg-white text-black shadow-brutal' : 'bg-white/5 text-white border-white/20'}`}>
+            <div className="flex items-start justify-between mb-2">
+              <span className={`w-11 h-11 rounded-xl border-2 border-black flex items-center justify-center text-2xl ${a.done ? 'bg-teal' : 'bg-white/10 grayscale'}`}>{a.emoji}</span>
+              {!a.done && <Lock className="w-4 h-4 text-white/40" />}
+            </div>
+            <div className="font-extrabold text-sm">{a.title}</div>
+            <div className={`text-[11px] font-semibold mt-0.5 ${a.done ? 'text-black/60' : 'text-white/50'}`}>{a.desc}</div>
+            {!a.done && a.total && (
+              <div className="mt-2">
+                <div className="h-1.5 rounded-full bg-black/40 overflow-hidden">
+                  <div className="h-full bg-neon" style={{ width: `${((a.progress ?? 0) / a.total) * 100}%` }} />
+                </div>
+                <div className="text-[10px] text-white/50 mt-1 tabular-nums">{a.progress}/{a.total}</div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SettingRow({ Icon, label, value, onToggle }: { Icon: React.FC<any>; label: string; value?: boolean; onToggle?: () => void }) {
+  return (
+    <button onClick={onToggle} className="w-full flex items-center gap-3 py-3.5 text-right">
+      <span className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center"><Icon className="w-5 h-5 text-volt" /></span>
+      <span className="flex-1 font-semibold">{label}</span>
+      {value !== undefined && (
+        <span className={`relative w-14 h-8 rounded-full border-[3px] border-black transition-colors ${value ? 'bg-teal' : 'bg-white/20'}`}>
+          <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white border-2 border-black transition-all ${value ? 'right-7' : 'right-0.5'}`} />
+        </span>
+      )}
+    </button>
+  );
+}
+
+function SettingsPanel() {
+  const [s, setS] = useState(() => {
+    try { return { sound: true, haptics: true, dark: true, ...JSON.parse(localStorage.getItem('mughamara:settings') || '{}') }; }
+    catch { return { sound: true, haptics: true, dark: true }; }
+  });
+  const set = (k: string) => () => setS((p: any) => { const n = { ...p, [k]: !p[k] }; localStorage.setItem('mughamara:settings', JSON.stringify(n)); return n; });
+  return (
+    <div className="mb-8">
+      <div className="bg-white text-black border-[3px] border-black shadow-brutal rounded-2xl p-5 mb-4 flex items-center gap-4">
+        <div className="w-16 h-16 rounded-2xl bg-neon border-[3px] border-black flex items-center justify-center text-3xl">🎮</div>
+        <div>
+          <div className="font-extrabold text-lg">لاعب المغامرة</div>
+          <div className="text-sm text-black/60 font-semibold">المستوى 7 • ⭐ 1250</div>
+        </div>
+      </div>
+      <div className="rounded-2xl bg-white/5 border border-white/10 px-4 divide-y divide-white/10 mb-4">
+        <SettingRow Icon={Volume2} label="الأصوات" value={s.sound} onToggle={set('sound')} />
+        <SettingRow Icon={Vibrate} label="الاهتزاز" value={s.haptics} onToggle={set('haptics')} />
+        <SettingRow Icon={Moon} label="الوضع الليلي" value={s.dark} onToggle={set('dark')} />
+      </div>
+      <div className="rounded-2xl bg-white/5 border border-white/10 px-4 divide-y divide-white/10">
+        <SettingRow Icon={Globe} label="اللغة: العربية" />
+        <SettingRow Icon={Info} label="حول التطبيق • v2.0.0" />
+      </div>
+    </div>
+  );
+}
+
 
 export default function Dashboard({ onOpenGame, favorites, onToggleFavorite }: Props) {
   const [query, setQuery] = useState('');
@@ -57,6 +147,7 @@ export default function Dashboard({ onOpenGame, favorites, onToggleFavorite }: P
           </div>
         </header>
 
+        {(tab === 'home' || tab === 'fav') && (<>
         {/* Search */}
         <label className="flex items-center gap-3 w-full h-13 px-4 py-3.5 rounded-2xl bg-night-3/80 border border-white/10 mb-5 focus-within:border-volt/60 transition-colors">
           <Search className="w-5 h-5 text-white/50" />
@@ -85,7 +176,9 @@ export default function Dashboard({ onOpenGame, favorites, onToggleFavorite }: P
             );
           })}
         </div>
+        </>)}
 
+        {(tab === 'home' || tab === 'fav') && (<>
         {/* Section header */}
         <div className="flex items-center gap-2 mb-4">
           <Star className="w-5 h-5 text-volt fill-volt" />
@@ -177,6 +270,10 @@ export default function Dashboard({ onOpenGame, favorites, onToggleFavorite }: P
             );
           })}
         </div>
+        </>)}
+
+        {tab === 'ach' && <Achievements />}
+        {tab === 'settings' && <SettingsPanel />}
       </div>
 
       {/* Bottom nav */}
