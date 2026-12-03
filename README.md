@@ -1,20 +1,28 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# المغامرة — Al-Mughamara 🎲
 
-# Run and deploy your AI Studio app
+منصة ألعاب جماعية بواجهة عربية RTL وتصميم **Dark Neo-Brutalism**: بطاقات بيضاء بحدود سوداء، ألوان نيون برتقالية/صفراء/تركوازية، ورسومات line-art بالأبيض والأسود.
 
-This contains everything you need to run your app locally.
+## الشاشات
+- **الواجهة الرئيسية** — بحث، فئات، شبكة الألعاب المميزة، "تابع اللعب"، شريط تنقل سفلي (الرئيسية / المفضلة / إنجازاتي / الإعدادات).
+- **تفاصيل اللعبة وإنشاء الغرفة** — غلاف hero، إحصائيات، وصف، طريقة اللعب، سلايدر اللاعبين، وقت الجولة، خيارات إضافية.
+- **لعبة المافيا** (الطاكسي الحمرة) — قابلة للعب بالكامل من غرفة المافيا.
 
-View your app in AI Studio: https://ai.studio/apps/78e22326-6da6-4507-8ffe-b0af02a9f82f
+## التشغيل
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm run lint     # tsc --noEmit
+```
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## البنية
+```
+src/
+  App.tsx                 # التوجيه بين الشاشات
+  MafiaGame.tsx           # لعبة المافيا الأصلية
+  data/games.ts           # بيانات الألعاب والفئات
+  components/GameArt.tsx  # رسومات SVG لكل لعبة
+  screens/Dashboard.tsx   # الشاشة 1
+  screens/GameDetails.tsx # الشاشة 2
+  index.css               # نظام التصميم (Tailwind v4 @theme)
+```

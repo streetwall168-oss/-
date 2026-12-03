@@ -1,1 +1,60 @@
 @import "tailwindcss";
+
+@theme {
+  --color-night: #12032E;
+  --color-night-2: #1A0938;
+  --color-night-3: #24104A;
+  --color-neon: #FF7A00;
+  --color-neon-2: #FF9900;
+  --color-volt: #FFCC00;
+  --color-teal: #11CAA0;
+  --font-arabic: "Readex Pro", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Black", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --shadow-brutal: 4px 4px 0 0 #000;
+  --shadow-brutal-sm: 3px 3px 0 0 #000;
+  --shadow-brutal-lg: 6px 6px 0 0 #000;
+}
+
+html, body { background: #12032E; }
+
+/* Hide scrollbars for horizontal chip rails */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Neo-brutal range slider */
+.brutal-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(to left, #FFCC00 0%, #FFCC00 var(--pct, 50%), #2b1552 var(--pct, 50%), #2b1552 100%);
+  border: 2px solid #000;
+  outline: none;
+}
+.brutal-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FF7A00;
+  border: 3px solid #000;
+  box-shadow: 3px 3px 0 0 #000;
+  cursor: pointer;
+}
+.brutal-range::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FF7A00;
+  border: 3px solid #000;
+  box-shadow: 3px 3px 0 0 #000;
+  cursor: pointer;
+}
+
+/* Halftone / ink texture for cards */
+.halftone {
+  background-image: radial-gradient(#000 0.6px, transparent 0.6px);
+  background-size: 6px 6px;
+}
